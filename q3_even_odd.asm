@@ -1,0 +1,29 @@
+; Name: Muhammed Mahmoud Sayed Farid
+; Student ID: 2025001397
+; Section: 2
+; Question: Q3 - Count Even and Odd Numbers
+
+LDA 2500H
+MOV B,A
+LXI H,2501H
+MVI D,00H
+MVI E,00H
+
+CHECK: MOV A,M
+ANI 01H
+JNZ ODD
+INR D
+JMP NEXT
+
+ODD: INR E
+
+NEXT: INX H
+DCR B
+JNZ CHECK
+
+MOV A,D
+STA 2600H
+MOV A,E
+STA 2601H
+
+HLT
